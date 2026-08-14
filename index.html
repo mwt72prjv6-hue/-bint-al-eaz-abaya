@@ -1,1 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Bint Al Eaz Abaya | UAE</title>
+
+<meta name="description" content="Bint Al Eaz Abaya - Elegant abayas in the UAE.">
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --pink:#ead0d8;
+    --dark:#171417;
+    --cream:#faf7f5;
+    --text:#292329;
+    --muted:#777;
+    --white:#fff;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--cream);
+    color:var(--text);
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid #eee;
+}
+
+.nav{
+    max-width:1200px;
+    margin:auto;
+    height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+}
+
+.logo{
+    font-family:Georgia,serif;
+    font-size:23px;
+    letter-spacing:1px;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    color:var(--text);
+    text-decoration:none;
+    font-size:14px;
+}
+
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.icon-btn{
+    border:0;
+    background:none;
+    font-size:20px;
+}
+
+.cart-count{
+    background:#171417;
+    color:white;
+    border-radius:50%;
+    font-size:10px;
+    padding:3px 6px;
+    position:relative;
+    top:-10px;
+    left:-5px;
+}
+
+.hero{
+    min-height:600px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 20px;
+    background:
+    linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.35)),
+    url("https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+    color:white;
+}
+
+.hero-content{
+    max-width:700px;
+}
+
+.hero small{
+    letter-spacing:4px;
+    text-transform:uppercase;
+}
+
+.hero h1{
+    font-family:Georgia,serif;
+    font-size:60px;
+    margin:20px 0;
+}
+
+.hero p{
+    font-size:18px;
+    margin-bottom:30px;
+}
+
+.btn{
+    border:0;
+    padding:14px 25px;
+    background:white;
+    color:#171417;
+    border-radius:3px;
+    font-weight:bold;
+}
+
+.section{
+    max-width:1200px;
+    margin:auto;
+    padding:70px 20px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.section-title h2{
+    font-family:Georgia,serif;
+    font-size:38px;
+}
+
+.section-title p{
+    color:var(--muted);
+    margin-top:8px;
+}
+
+.shop-tools{
+    display:flex;
+    gap:12px;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+}
+
+.search{
+    flex:1;
+    min-width:220px;
+    padding:14px;
+    border:1px solid #ddd;
+    background:white;
+}
+
+select{
+    padding:14px;
+    border:1px solid #ddd;
+    background:white;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+}
+
+.product{
+    background:white;
+    overflow:hidden;
+    position:relative;
+}
+
+.product-img{
+    width:100%;
+    aspect-ratio:3/4;
+    object-fit:cover;
+    display:block;
+}
+
+.product-info{
+    padding:16px;
+}
+
+.product-info h3{
+    font-family:Georgia,serif;
+    font-size:18px;
+    margin-bottom:7px;
+}
+
+.price{
+    font-weight:bold;
+}
+
+.product-category{
+    font-size:12px;
+    color:#888;
+    margin-bottom:7px;
+}
+
+.badge{
+    position:absolute;
+    top:12px;
+    left:12px;
+    background:white;
+    padding:7px 10px;
+    font-size:11px;
+    text-transform:uppercase;
+}
+
+.add-btn{
+    width:100%;
+    margin-top:12px;
+    padding:11px;
+    border:1px solid #171417;
+    background:#171417;
+    color:white;
+}
+
+.add-btn:hover{
+    background:#333;
+}
+
+.empty{
+    grid-column:1/-1;
+    text-align:center;
+    padding:60px;
+    color:#888;
+}
+
+/* CART */
+
+.overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.4);
+    z-index:1500;
+}
+
+.overlay.active{
+    display:block;
+}
+
+.cart{
+    position:fixed;
+    top:0;
+    right:-450px;
+    width:420px;
+    max-width:92%;
+    height:100%;
+    background:white;
+    z-index:2000;
+    padding:25px;
+    transition:.3s;
+    overflow:auto;
+}
+
+.cart.active{
+    right:0;
+}
+
+.cart-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #eee;
+    padding-bottom:15px;
+}
+
+.cart-header button{
+    background:none;
+    border:0;
+    font-size:25px;
+}
+
+.cart-item{
+    display:flex;
+    gap:12px;
+    padding:18px 0;
+    border-bottom:1px solid #eee;
+}
+
+.cart-item img{
+    width:75px;
+    height:95px;
+    object-fit:cover;
+}
+
+.cart-item-info{
+    flex:1;
+}
+
+.remove{
+    background:none;
+    border:0;
+    color:#999;
+    font-size:12px;
+}
+
+.cart-total{
+    display:flex;
+    justify-content:space-between;
+    font-weight:bold;
+    font-size:18px;
+    margin:25px 0;
+}
+
+.checkout-btn{
+    width:100%;
+    padding:15px;
+    border:0;
+    background:#171417;
+    color:white;
+}
+
+/* ADMIN */
+
+.admin{
+    display:none;
+    max-width:900px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+.admin.active{
+    display:block;
+}
+
+.admin-box{
+    background:white;
+    padding:25px;
+    margin-bottom:25px;
+}
+
+.admin-box h3{
+    font-family:Georgia,serif;
+    margin-bottom:20px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    padding:12px;
+    border:1px solid #ddd;
+}
+
+textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+.admin-btn{
+    padding:12px 18px;
+    background:#171417;
+    color:white;
+    border:0;
+    margin-top:15px;
+}
+
+.admin-products{
+    display:grid;
+    gap:10px;
+}
+
+.admin-product{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:12px;
+    border:1px solid #eee;
+}
+
+.admin-product img{
+    width:60px;
+    height:75px;
+    object-fit:cover;
+}
+
+.admin-product-info{
+    flex:1;
+}
+
+.delete-btn{
+    background:#eee;
+    border:0;
+    padding:8px;
+}
+
+.edit-btn{
+    background:#171417;
+    color:white;
+    border:0;
+    padding:8px;
+}
+
+/* ABOUT */
+
+.about{
+    background:white;
+}
+
+.about-inner{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+}
+
+.about h2{
+    font-family:Georgia,serif;
+    font-size:38px;
+    margin-bottom:20px;
+}
+
+.about p{
+    color:#666;
+    line-height:1.8;
+}
+
+/* FOOTER */
+
+footer{
+    background:#171417;
+    color:white;
+    padding:50px 20px;
+    text-align:center;
+}
+
+footer h2{
+    font-family:Georgia,serif;
+    margin-bottom:15px;
+}
+
+footer p{
+    color:#bbb;
+    font-size:14px;
+}
+
+.footer-links{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+.footer-links a{
+    color:white;
+    text-decoration:none;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .products{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .hero h1{
+        font-size:43px;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .nav{
+        height:65px;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .logo{
+        font-size:18px;
+    }
+
+    .hero{
+        min-height:520px;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .products{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+
+    .product-info{
+        padding:11px;
+    }
+
+    .product-info h3{
+        font-size:15px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="nav">
+
+<div class="logo">
+BINT AL EAZ
+</div>
+
+<div class="nav-links">
+<a href="#home">Home</a>
+<a href="#shop">Shop</a>
+<a href="#about">About</a>
+<a href="#admin">Admin</a>
+</div>
+
+<div class="nav-actions">
+
+<button class="icon-btn" onclick="openCart()">
+🛍️ <span class="cart-count" id="cartCount">0</span>
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<small>BINT AL EAZ ABAYA</small>
+
+<h1>Elegance in Every Thread</h1>
+
+<p>
+Discover elegant abayas designed for the modern woman.
+</p>
+
+<button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+SHOP COLLECTION
+</button>
+
+</div>
+
+</section>
+
+
+<!-- SHOP -->
+
+<section class="section" id="shop">
+
+<div class="section-title">
+
+<h2>Our Collection</h2>
+
+<p>Discover our latest abaya designs</p>
+
+</div>
+
+
+<div class="shop-tools">
+
+<input
+class="search"
+id="search"
+placeholder="Search abayas..."
+oninput="displayProducts()"
+>
+
+<select id="category" onchange="displayProducts()">
+
+<option value="all">All Categories</option>
+<option value="Black">Black Abayas</option>
+<option value="Open">Open Abayas</option>
+<option value="Luxury">Luxury</option>
+<option value="New">New Arrivals</option>
+
+</select>
+
+</div>
+
+
+<div class="products" id="productList"></div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+
+<div class="about-inner">
+
+<h2>Bint Al Eaz Abaya</h2>
+
+<p>
+Bint Al Eaz Abaya brings together elegance, modesty and contemporary
+design. Our collection is created for women who appreciate beautiful
+details, quality fabrics and timeless style.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ADMIN -->
+
+<section class="admin" id="admin">
+
+<div class="admin-box">
+
+<h3>🔐 Product Manager</h3>
+
+<p>
+Use this section to add and manage your abayas.
+</p>
+
+<div id="loginArea">
+
+<input
+type="password"
+id="adminPin"
+placeholder="Enter admin PIN"
+style="padding:12px;width:100%;margin-top:15px;border:1px solid #ddd"
+>
+
+<button class="admin-btn" onclick="loginAdmin()">
+LOGIN
+</button>
+
+<p id="loginMessage" style="margin-top:10px;color:#b00"></p>
+
+</div>
+
+
+<div id="adminPanel" style="display:none">
+
+<hr style="margin:25px 0;border:0;border-top:1px solid #eee">
+
+<h3 id="formTitle">Add New Abaya</h3>
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label>Abaya Name</label>
+
+<input id="productName" placeholder="Example: Royal Black Abaya">
+
+</div>
+
+
+<div class="form-group">
+
+<label>Price (AED)</label>
+
+<input id="productPrice" type="number" placeholder="350">
+
+</div>
+
+
+<div class="form-group">
+
+<label>Category</label>
+
+<select id="productCategory">
+
+<option value="Black">Black Abayas</option>
+<option value="Open">Open Abayas</option>
+<option value="Luxury">Luxury</option>
+<option value="New">New Arrivals</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Badge</label>
+
+<select id="productBadge">
+
+<option value="">None</option>
+<option value="New Arrival">New Arrival</option>
+<option value="Best Seller">Best Seller</option>
+<option value="Limited">Limited</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group full">
+
+<label>Image URL</label>
+
+<input
+id="productImage"
+placeholder="Paste your image URL here"
+>
+
+</div>
+
+
+<div class="form-group full">
+
+<label>Sizes</label>
+
+<input
+id="productSizes"
+placeholder="S, M, L, XL"
+>
+
+</div>
+
+
+<div class="form-group full">
+
+<label>Description</label>
+
+<textarea
+id="productDescription"
+placeholder="Describe your abaya..."
+></textarea>
+
+</div>
+
+</div>
+
+
+<button class="admin-btn" onclick="saveProduct()">
+SAVE PRODUCT
+</button>
+
+<button
+class="admin-btn"
+onclick="cancelEdit()"
+style="display:none;background:#777"
+id="cancelEditBtn"
+>
+CANCEL
+</button>
+
+<h3 style="margin-top:40px">
+Current Products
+</h3>
+
+<div class="admin-products" id="adminProducts"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CART -->
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<div class="cart" id="cart">
+
+<div class="cart-header">
+
+<h2>Your Cart</h2>
+
+<button onclick="closeCart()">×</button>
+
+</div>
+
+<div id="cartItems"></div>
+
+<div class="cart-total">
+
+<span>Total</span>
+
+<span>AED <span id="cartTotal">0</span></span>
+
+</div>
+
+<button class="checkout-btn" onclick="checkoutWhatsApp()">
+
+ORDER VIA WHATSAPP
+
+</button>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>BINT AL EAZ ABAYA</h2>
+
+<p>Elegant Abayas • UAE</p>
+
+<div class="footer-links">
+
+<a href="#home">Home</a>
+<a href="#shop">Shop</a>
+<a href="#about">About</a>
+
+</div>
+
+<p style="margin-top:25px">
+© 2026 Bint Al Eaz Abaya. All rights reserved.
+</p>
+
+</footer>
+
+
+<script>
+
+/* =========================================
+   SETTINGS
+========================================= */
+
+
+/* CHANGE THIS TO YOUR WHATSAPP NUMBER */
+
+const WHATSAPP_NUMBER = "971XXXXXXXXX";
+
+
+/* CHANGE YOUR ADMIN PIN HERE */
+
+const ADMIN_PIN = "1234";
+
+
+/* =========================================
+   DEFAULT PRODUCTS
+========================================= */
+
+const defaultProducts = [
+
+{
+id:1,
+name:"Classic Black Abaya",
+price:250,
+category:"Black",
+badge:"Best Seller",
+image:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80",
+sizes:"S, M, L, XL",
+description:"Elegant classic black abaya suitable for everyday wear."
+},
+
+{
+id:2,
+name:"Luxury Open Abaya",
+price:350,
+category:"Open",
+badge:"New Arrival",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80",
+sizes:"S, M, L, XL",
+description:"A sophisticated open abaya designed for an elegant look."
+},
+
+{
+id:3,
+name:"Royal Luxury Abaya",
+price:450,
+category:"Luxury",
+badge:"Limited",
+image:"https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=800&q=80",
+sizes:"S, M, L, XL",
+description:"Luxury abaya featuring elegant detailing."
+}
+
+];
+
+
+/* =========================================
+   PRODUCT STORAGE
+========================================= */
+
+let products =
+JSON.parse(localStorage.getItem("bintAlEazProducts"))
+|| defaultProducts;
+
+
+let cart =
+JSON.parse(localStorage.getItem("bintAlEazCart"))
+|| [];
+
+
+let editingId = null;
+
+
+/* =========================================
+   DISPLAY PRODUCTS
+========================================= */
+
+function displayProducts(){
+
+const list = document.getElementById("productList");
+
+const search =
+document.getElementById("search").value.toLowerCase();
+
+const category =
+document.getElementById("category").value;
+
+
+const filtered = products.filter(product => {
+
+const matchesSearch =
+product.name.toLowerCase().includes(search);
+
+const matchesCategory =
+category === "all"
+|| product.category === category;
+
+return matchesSearch && matchesCategory;
+
+});
+
+
+if(filtered.length === 0){
+
+list.innerHTML =
+`<div class="empty">
+No abayas found.
+</div>`;
+
+return;
+
+}
+
+
+list.innerHTML = filtered.map(product => `
+
+<div class="product">
+
+${product.badge ?
+`<div class="badge">${product.badge}</div>`
+:""}
+
+<img
+class="product-img"
+src="${product.image}"
+alt="${product.name}"
+onerror="this.src='https://via.placeholder.com/600x800?text=Bint+Al+Eaz'"
+>
+
+<div class="product-info">
+
+<div class="product-category">
+${product.category}
+</div>
+
+<h3>${product.name}</h3>
+
+<div class="price">
+AED ${Number(product.price).toFixed(2)}
+</div>
+
+<button
+class="add-btn"
+onclick="addToCart(${product.id})"
+>
+ADD TO CART
+</button>
+
+</div>
+
+</div>
+
+`).join("");
+
+}
+
+
+/* =========================================
+   CART
+========================================= */
+
+function addToCart(id){
+
+const product =
+products.find(p => p.id === id);
+
+if(!product) return;
+
+cart.push(product);
+
+saveCart();
+
+updateCart();
+
+openCart();
+
+}
+
+
+function saveCart(){
+
+localStorage.setItem(
+"bintAlEazCart",
+JSON.stringify(cart)
+);
+
+}
+
+
+function updateCart(){
+
+document.getElementById("cartCount").innerText =
+cart.length;
+
+
+const container =
+document.getElementById("cartItems");
+
+
+if(cart.length === 0){
+
+container.innerHTML =
+"<p style='padding:30px 0;color:#888'>Your cart is empty.</p>";
+
+document.getElementById("cartTotal").innerText = "0";
+
+return;
+
+}
+
+
+let total = 0;
+
+
+container.innerHTML = cart.map((item,index)=>{
+
+total += Number(item.price);
+
+return `
+
+<div class="cart-item">
+
+<img src="${item.image}">
+
+<div class="cart-item-info">
+
+<strong>${item.name}</strong>
+
+<p>AED ${item.price}</p>
+
+<button
+class="remove"
+onclick="removeCartItem(${index})"
+>
+Remove
+</button>
+
+</div>
+
+</div>
+
+`;
+
+}).join("");
+
+
+document.getElementById("cartTotal").innerText =
+total.toFixed(2);
+
+}
+
+
+function removeCartItem(index){
+
+cart.splice(index,1);
+
+saveCart();
+
+updateCart();
+
+}
+
+
+function openCart(){
+
+document.getElementById("cart")
+.classList.add("active");
+
+document.getElementById("overlay")
+.classList.add("active");
+
+}
+
+
+function closeCart(){
+
+document.getElementById("cart")
+.classList.remove("active");
+
+document.getElementById("overlay")
+.classList.remove("active");
+
+}
+
+
+/* =========================================
+   WHATSAPP CHECKOUT
+========================================= */
+
+function checkoutWhatsApp(){
+
+if(cart.length === 0){
+
+alert("Your cart is empty.");
+
+return;
+
+}
+
+
+let message =
+"Hello Bint Al Eaz Abaya!%0A%0A";
+
+message +=
+"I would like to place an order:%0A%0A";
+
+
+let total = 0;
+
+
+cart.forEach((item,index)=>{
+
+message +=
+`${index+1}. ${item.name} - AED ${item.price}%0A`;
+
+total += Number(item.price);
+
+});
+
+
+message +=
+`%0ATotal: AED ${total.toFixed(2)}%0A%0A`;
+
+message +=
+"Please let me know the available sizes and delivery options.";
+
+
+if(WHATSAPP_NUMBER === "971XXXXXXXXX"){
+
+alert(
+"Please add your WhatsApp number in the code first."
+);
+
+return;
+
+}
+
+
+window.open(
+"https://wa.me/"
++ WHATSAPP_NUMBER
++ "?text="
++ message,
+"_blank"
+);
+
+}
+
+
+/* =========================================
+   ADMIN LOGIN
+========================================= */
+
+function loginAdmin(){
+
+const pin =
+document.getElementById("adminPin").value;
+
+if(pin === ADMIN_PIN){
+
+document.getElementById("loginArea")
+.style.display="none";
+
+document.getElementById("adminPanel")
+.style.display="block";
+
+renderAdminProducts();
+
+}else{
+
+document.getElementById("loginMessage")
+.innerText =
+"Incorrect PIN.";
+
+}
+
+}
+
+
+/* =========================================
+   SAVE PRODUCT
+========================================= */
+
+function saveProduct(){
+
+const name =
+document.getElementById("productName").value.trim();
+
+const price =
+document.getElementById("productPrice").value;
+
+const category =
+document.getElementById("productCategory").value;
+
+const badge =
+document.getElementById("productBadge").value;
+
+const image =
+document.getElementById("productImage").value.trim();
+
+const sizes =
+document.getElementById("productSizes").value.trim();
+
+const description =
+document.getElementById("productDescription").value.trim();
+
+
+if(!name || !price || !image){
+
+alert(
+"Please enter the product name, price and image."
+);
+
+return;
+
+}
+
+
+if(editingId){
+
+const product =
+products.find(p => p.id === editingId);
+
+product.name = name;
+product.price = Number(price);
+product.category = category;
+product.badge = badge;
+product.image = image;
+product.sizes = sizes;
+product.description = description;
+
+}else{
+
+products.push({
+
+id:Date.now(),
+
+name:name,
+
+price:Number(price),
+
+category:category,
+
+badge:badge,
+
+image:image,
+
+sizes:sizes,
+
+description:description
+
+});
+
+}
+
+
+localStorage.setItem(
+"bintAlEazProducts",
+JSON.stringify(products)
+);
+
+
+cancelEdit();
+
+displayProducts();
+
+renderAdminProducts();
+
+
+alert("Product saved successfully!");
+
+
+}
+
+
+/* =========================================
+   ADMIN PRODUCT LIST
+========================================= */
+
+function renderAdminProducts(){
+
+const container =
+document.getElementById("adminProducts");
+
+
+container.innerHTML = products.map(product => `
+
+<div class="admin-product">
+
+<img src="${product.image}">
+
+<div class="admin-product-info">
+
+<strong>${product.name}</strong>
+
+<br>
+
+<small>
+AED ${product.price}
+</small>
+
+</div>
+
+<button
+class="edit-btn"
+onclick="editProduct(${product.id})"
+>
+EDIT
+</button>
+
+<button
+class="delete-btn"
+onclick="deleteProduct(${product.id})"
+>
+DELETE
+</button>
+
+</div>
+
+`).join("");
+
+}
+
+
+/* =========================================
+   EDIT PRODUCT
+========================================= */
+
+function editProduct(id){
+
+const product =
+products.find(p => p.id === id);
+
+if(!product) return;
+
+editingId = id;
+
+
+document.getElementById("productName").value =
+product.name;
+
+document.getElementById("productPrice").value =
+product.price;
+
+document.getElementById("productCategory").value =
+product.category;
+
+document.getElementById("productBadge").value =
+product.badge;
+
+document.getElementById("productImage").value =
+product.image;
+
+document.getElementById("productSizes").value =
+product.sizes;
+
+document.getElementById("productDescription").value =
+product.description;
+
+
+document.getElementById("formTitle")
+.innerText =
+"Edit Abaya";
+
+
+document.getElementById("cancelEditBtn")
+.style.display="inline-block";
+
+
+document
+.getElementById("admin")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+/* =========================================
+   DELETE PRODUCT
+========================================= */
+
+function deleteProduct(id){
+
+if(!confirm(
+"Are you sure you want to delete this product?"
+)) return;
+
+
+products =
+products.filter(p => p.id !== id);
+
+
+localStorage.setItem(
+"bintAlEazProducts",
+JSON.stringify(products)
+);
+
+
+displayProducts();
+
+renderAdminProducts();
+
+}
+
+
+/* =========================================
+   CANCEL EDIT
+========================================= */
+
+function cancelEdit(){
+
+editingId = null;
+
+
+document.getElementById("productName").value="";
+document.getElementById("productPrice").value="";
+document.getElementById("productImage").value="";
+document.getElementById("productSizes").value="";
+document.getElementById("productDescription").value="";
+
+
+document.getElementById("formTitle")
+.innerText =
+"Add New Abaya";
+
+
+document.getElementById("cancelEditBtn")
+.style.display="none";
+
+}
+
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+displayProducts();
+
+updateCart();
+
+</script>
+
+</body>
+</html>
